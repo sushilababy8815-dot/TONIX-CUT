@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TONIX CUT Media</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial}
+header{height:65px;display:flex;align-items:center;
+justify-content:space-between;padding:0 18px}
+button{cursor:pointer;color:white}
+.top{display:flex;gap:20px;align-items:center}
+.top button{background:none;border:0;font-size:17px}
+.tabs{display:flex;justify-content:space-around;
+padding:17px;border-bottom:1px solid #333;color:#aaa}
+.tabs button{background:none;border:0;font-size:16px}
+.active{color:#12c6d5!important;border-bottom:3px solid #12c6d5;padding-bottom:12px}
+.sub{display:flex;justify-content:space-around;padding:16px}
+.sub button{background:none;border:0;color:#aaa;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.tile{position:relative;aspect-ratio:1;background:#242424;overflow:hidden}
+.tile img,.tile video{width:100%;height:100%;object-fit:cover}
+.tile input{position:absolute;right:7px;top:7px;width:19px;height:19px;accent-color:#12c6d5}
+.duration{position:absolute;bottom:7px;right:7px;font-size:12px;text-shadow:0 1px 4px black}
+.empty{padding:45px 20px;text-align:center;color:#aaa;grid-column:1/5}
+.footer{position:fixed;bottom:0;width:100%;background:#181818;
+padding:15px 18px 25px;border-top:1px solid #333}
+.actions{display:flex;justify-content:space-between;align-items:center}
+.add{background:#12b9c9;color:#111;border:0;border-radius:10px;
+padding:13px 30px;font-weight:bold}
+.add:disabled{opacity:.35}
+.bottom{display:flex;justify-content:space-around;margin-top:25px;color:#aaa}
+.bottom button{background:none;border:0;color:inherit}
+#picker{display:none}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="top">
+  <button onclick="history.back()">✕</button>
+  <button onclick="document.getElementById('picker').click()">Albums ⌄</button>
+ </div>
+ <div class="top">
+  <button onclick="alert('Generated media coming soon')">Generated</button>
+  <button onclick="alert('Library coming soon')">Library</button>
+ </div>
+</header>
+
+<div class="tabs">
+ <button id="videosTab" class="active" onclick="filterMedia('video')">Videos</button>
+ <button id="photosTab" onclick="filterMedia('image')">Photos</button>
+</div>
+
+<div class="sub">
+ <button onclick="document.getElementById('picker').click()">＋ Add from device</button>
+ <button onclick="clearSelection()">Clear selection</button>
+</div>
+
+<input id="picker" type="file" accept="image/*,video/*" multiple>
+
+<div class="grid" id="gallery">
+ <div class="empty">Select photos or videos from your device to get started.</div>
+</div>
+
+<div class="footer">
+ <div class="actions">
+  <label><input type="checkbox" id="hd"> HD</label>
+  <button class="add" id="addBtn" disabled onclick="addMedia()">Add (0)</button>
+ </div>
+ <div class="bottom">
+  <button style="color:#12c6d5">▧ Add media</button>
+  <button onclick="alert('Script to video coming soon')">▣ Script to video</button>
+ </div>
+</div>
+
+<script>
+let files=[];
+let selected=new Set();
+let current='video';
+
+const picker=document.getElementById('picker');
+const gallery=document.getElementById('gallery');
+
+picker.addEventListener('change',()=>{
+ const incoming=Array.from(picker.files);
+ incoming.forEach(file=>{
+  if(!files.some(f=>f.name===file.name && f.size===file.size)){
+   files.push(file);
+  }
+ });
+ render();
+ picker.value='';
+});
+
+function filterMedia(type){
+ current=type;
+ document.getElementById('videosTab').classList.toggle('active',type==='video');
+ document.getElementById('photosTab').classList.toggle('active',type==='image');
+ render();
+}
+
+function render(){
+ gallery.innerHTML='';
+ const filtered=files.map((file,index)=>({file,index}))
+ .filter(item=>item.file.type.startsWith(current));
+
+ if(!filtered.length){
+  gallery.innerHTML='<div class="empty">No media found. Tap Add from device.</div>';
+  updateButton();
+  return;
+ }
+
+ filtered.forEach(({file,index})=>{
+  const url=URL.createObjectURL(file);
+  const tile=document.createElement('div');
+  tile.className='tile';
+  const media=file.type.startsWith('video')
+   ? document.createElement('video')
+   : document.createElement('img');
+
+  media.src=url;
+  if(media.tagName==='VIDEO') media.muted=true;
+
+  const check=document.createElement('input');
+  check.type='checkbox';
+  check.checked=selected.has(index);
+  check.onchange=()=>{
+   check.checked?selected.add(index):selected.delete(index);
+   updateButton();
+  };
+
+  tile.append(media,check);
+  if(file.type.startsWith('video')){
+   const duration=document.createElement('span');
+   duration.className='duration';
+   duration.textContent='VIDEO';
+   tile.append(duration);
+  }
+  gallery.append(tile);
+ });
+ updateButton();
+}
+
+function updateButton(){
+ const btn=document.getElementById('addBtn');
+ btn.textContent='Add ('+selected.size+')';
+ btn.disabled=selected.size===0;
+}
+
+function clearSelection(){
+ selected.clear();
+ render();
+}
+
+function addMedia(){
+ if(!selected.size)return;
+ alert(selected.size+' media selected. Next step: connect to TONIX CUT Editor.');
+}
+</script>
+</body>
+</html>
