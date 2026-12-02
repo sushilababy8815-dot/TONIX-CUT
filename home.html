@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TONIX CUT</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#101010;
+ color:white;
+ font-family:Arial,sans-serif;
+ padding:20px;
+}
+header{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:12px 0 35px;
+}
+.logo{font-size:23px;font-weight:bold;letter-spacing:2px}
+.logo span{color:#bfc3c8}
+.icon{
+ background:#252525;border:0;color:white;
+ padding:12px;border-radius:10px;font-size:18px;
+}
+h1{font-size:30px;margin-bottom:8px}
+.sub{color:#999;font-size:14px}
+.new{
+ margin-top:30px;
+ width:100%;padding:28px 15px;
+ background:#292b30;color:white;
+ border:1px solid #666;border-radius:16px;
+ font-size:19px;font-weight:bold;
+}
+.new span{display:block;font-size:35px;margin-bottom:10px}
+h2{font-size:18px;margin-top:35px}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.item{
+ background:#202124;border:1px solid #383838;
+ border-radius:13px;padding:20px 14px;
+ color:white;text-align:left;font-size:16px;
+}
+.item span{display:block;font-size:25px;margin-bottom:12px}
+.item small{display:block;color:#999;margin-top:7px}
+.bottom{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:#191919;border-top:1px solid #333;
+ display:flex;justify-content:space-around;
+ padding:16px 5px;color:#aaa;
+}
+.bottom a{color:#aaa;text-decoration:none;font-size:12px}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">TONIX <span>CUT</span></div>
+ <button class="icon" onclick="alert('Settings coming soon')">⚙</button>
+</header>
+
+<h1>Create Something Amazing.</h1>
+<p class="sub">Your creativity. Your timeline. Your style.</p>
+
+<button class="new" onclick="location.href='index.html'">
+ <span>＋</span>
+ New Project
+</button>
+
+<h2>Explore TONIX CUT</h2>
+
+<div class="grid">
+ <button class="item" onclick="alert('My Projects coming soon')">
+  <span>▣</span>My Projects
+  <small>Your saved edits</small>
+ </button>
+
+ <button class="item" onclick="alert('Templates coming soon')">
+  <span>▦</span>Templates
+  <small>Ready-made designs</small>
+ </button>
+
+ <button class="item" onclick="alert('Premium coming soon')">
+  <span>♛</span>Premium
+  <small>Creator features</small>
+ </button>
+
+ <button class="item" onclick="alert('Settings coming soon')">
+  <span>⚙</span>Settings
+  <small>App preferences</small>
+ </button>
+</div>
+
+<div class="bottom">
+ <a href="home.html">⌂<br>HOME</a>
+ <a href="index.html">▣<br>EDITOR</a>
+ <a href="#">▦<br>TEMPLATES</a>
+ <a href="#">◉<br>PROFILE</a>
+</div>
+
+</body>
+</html>
