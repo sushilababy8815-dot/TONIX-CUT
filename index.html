@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TONIX CUT</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101010;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ height:60px;padding:15px;
+ display:flex;justify-content:space-between;
+ background:#181818;align-items:center;
+}
+.logo{font-size:22px;font-weight:bold;letter-spacing:2px}
+button{
+ background:#292929;color:white;border:1px solid #444;
+ border-radius:8px;padding:11px;margin:3px;
+}
+.accent{background:#b9c0c7;color:#111;font-weight:bold}
+.preview{
+ height:260px;background:#000;
+ display:flex;align-items:center;justify-content:center;
+ position:relative;overflow:hidden;margin-top:10px;
+}
+#media{
+ max-width:100%;max-height:100%;
+ object-fit:contain;
+}
+#overlay{
+ position:absolute;top:45%;left:50%;
+ transform:translate(-50%,-50%);
+ font-size:25px;font-weight:bold;
+ text-shadow:1px 2px 5px black;
+ pointer-events:none;
+}
+.tools{padding:12px;background:#1b1b1b;margin-top:10px}
+h3{font-size:15px;color:#bbb}
+input[type=range]{width:100%;accent-color:#c0c5cc}
+.timeline{padding:15px;background:#181818;margin-top:10px}
+#seek{width:100%}
+.row{display:flex;gap:5px;flex-wrap:wrap}
+.row button{flex:1}
+input[type=text]{
+ width:100%;padding:12px;background:#292929;
+ color:white;border:1px solid #555;border-radius:7px;
+}
+label{font-size:13px;color:#bbb}
+select{
+ background:#292929;color:white;padding:10px;
+ border-radius:7px;border:1px solid #555;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">TONIX CUT</div>
+ <button class="accent" onclick="alert('Export engine coming soon')">EXPORT</button>
+</header>
+
+<div class="preview" id="preview">
+ <video id="media" playsinline></video>
+ <div id="overlay"></div>
+</div>
+
+<div class="tools">
+ <h3>IMPORT MEDIA</h3>
+ <input type="file" id="upload" accept="video/*,image/*">
+ <div class="row">
+  <button onclick="play()">▶ Play</button>
+  <button onclick="pause()">Ⅱ Pause</button>
+  <button onclick="reset()">↺ Reset</button>
+ </div>
+</div>
+
+<div class="timeline">
+ <h3>MAIN TIMELINE</h3>
+ <input type="range" id="seek" min="0" max="100" value="0">
+ <div id="time">00:00 / 00:00</div>
+</div>
+
+<div class="tools">
+ <h3>TEXT EDITOR</h3>
+ <input type="text" id="textInput" placeholder="Enter your text">
+ <button onclick="addText()">ADD TEXT</button>
+</div>
+
+<div class="tools">
+ <h3>FILTER & ADJUST</h3>
+ <label>Brightness</label>
+ <input type="range" id="brightness" min="0" max="200" value="100">
+ <label>Contrast</label>
+ <input type="range" id="contrast" min="0" max="200" value="100">
+ <label>Saturation</label>
+ <input type="range" id="saturation" min="0" max="200" value="100">
+ <label>Hue</label>
+ <input type="range" id="hue" min="0" max="360" value="0">
+</div>
+
+<div class="tools">
+ <h3>CANVAS RATIO</h3>
+ <div class="row">
+  <button onclick="ratio('16 / 9')">16:9</button>
+  <button onclick="ratio('9 / 16')">9:16</button>
+  <button onclick="ratio('1 / 1')">1:1</button>
+  <button onclick="ratio('4 / 3')">4:3</button>
+ </div>
+</div>
+
+<div class="tools">
+ <h3>BACKGROUND</h3>
+ <div class="row">
+  <button onclick="bg('#000000')">Black</button>
+  <button onclick="bg('#ffffff')">White</button>
+  <button onclick="bg('#808080')">Grey</button>
+ </div>
+</div>
+
+<script>
+const video=document.getElementById('media');
+const preview=document.getElementById('preview');
+const seek=document.getElementById('seek');
+const time=document.getElementById('time');
+
+document.getElementById('upload').onchange=e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ const url=URL.createObjectURL(file);
+ video.pause();
+ video.removeAttribute('src');
+ video.load();
+ video.src=url;
+ video.style.display='block';
+ video.onloadedmetadata=()=>{
+  seek.value=0;
+  updateTime();
+ };
+};
+
+function play(){video.play().catch(()=>{});}
+function pause(){video.pause();}
+function reset(){video.pause();video.currentTime=0;}
+
+video.ontimeupdate=()=>{
+ if(video.duration){
+  seek.value=(video.currentTime/video.duration)*100;
+  updateTime();
+ }
+};
+
+seek.oninput=()=>{
+ if(video.duration)video.currentTime=(seek.value/100)*video.duration;
+};
+
+function format(s){
+ if(!isFinite(s))return '00:00';
+ return Math.floor(s/60).toString().padStart(2,'0')+
+ ':'+Math.floor(s%60).toString().padStart(2,'0');
+}
+function updateTime(){
+ time.textContent=format(video.currentTime)+' / '+format(video.duration);
+}
+
+function addText(){
+ document.getElementById('overlay').textContent=
+ document.getElementById('textInput').value;
+}
+function ratio(value){preview.style.aspectRatio=value;}
+function bg(color){preview.style.background=color;}
+
+function adjust(){
+ video.style.filter=
+ `brightness(${brightness.value}%) `+
+ `contrast(${contrast.value}%) `+
+ `saturate(${saturation.value}%) `+
+ `hue-rotate(${hue.value}deg)`;
+}
+['brightness','contrast','saturation','hue'].forEach(id=>{
+ document.getElementById(id).addEventListener('input',adjust);
+});
+</script>
+</body>
+</html>
