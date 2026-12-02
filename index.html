@@ -3,133 +3,152 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101113">
-<title>TONIX CUT — Editor</title>
+<meta name="theme-color" content="#090a0c">
+<title>TONIX CUT — Studio</title>
 <style>
-:root{--bg:#101113;--panel:#191a1d;--panel2:#222428;--line:#303238;--text:#f4f4f5;--muted:#92959d;--accent:#b9c0c8}
+:root{--bg:#090a0c;--panel:#141619;--panel2:#1b1e22;--line:#2b3036;--text:#f4f5f6;--muted:#8d949d;--cyan:#20c8d4;--silver:#c7cbd0}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Roboto,Arial,sans-serif;height:100%;overflow:hidden}
-button,input{font:inherit}button{color:inherit;border:0;background:none;cursor:pointer}.app{height:100dvh;display:flex;flex-direction:column;max-width:900px;margin:auto;background:#101113}
-.top{height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 15px;border-bottom:1px solid #222327}
-.brand{font-size:20px;letter-spacing:2px;font-weight:700}.brand span{color:#aeb3bb}.topright{display:flex;align-items:center;gap:9px}
-.quality{background:#292b30;border-radius:10px;padding:10px 12px;font-size:13px;color:#ddd}
-.export{background:#c2c7ce;color:#111;border-radius:9px;padding:10px 17px;font-weight:700;font-size:14px}
-.preview-wrap{height:34vh;min-height:190px;max-height:360px;background:#080809;display:flex;flex-direction:column;flex:none}
-.preview-head{height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#ddd;font-size:13px}
-.preview-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:#050505}
-#previewMedia{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:none}
-#emptyPreview{color:#555;font-size:13px;letter-spacing:.4px}
-#textOverlay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px;font-weight:700;text-shadow:0 2px 5px #000;pointer-events:none;white-space:pre-wrap;text-align:center}
-.preview-controls{height:52px;display:flex;align-items:center;justify-content:space-around;background:#111214}
-.control{font-size:22px;color:#e6e6e6;padding:8px 13px}.control small{display:block;font-size:10px;color:#999}
-.timeline-area{height:36vh;min-height:230px;max-height:390px;flex:none;background:#17181b;border-top:1px solid #26272b;border-bottom:1px solid #28292d;display:flex;flex-direction:column}
-.timebar{height:38px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;color:#c7c9cd;font-size:11px;flex:none}
-.timebar span:last-child{color:#858992}
-.timeline-scroll{position:relative;flex:1;overflow-x:auto;overflow-y:hidden;padding:5px 0 0 0;scrollbar-width:thin;scrollbar-color:#555 transparent}
-.ruler{height:22px;display:flex;align-items:center;gap:0;color:#9da0a7;font-size:10px;white-space:nowrap;padding-left:12px}
-.ruler span{width:72px;flex:none}
-.trackrow{height:62px;display:flex;align-items:stretch;margin:4px 0 7px;position:relative}
-.tracklabel{width:75px;flex:none;display:flex;align-items:center;justify-content:center;color:#aeb1b8;font-size:11px}
-.clips{display:flex;gap:3px;align-items:stretch;min-width:max-content;padding-right:14px}
-.clip{width:74px;height:58px;border-radius:5px;overflow:hidden;background:#2b2d31;border:1px solid #45474d;position:relative;flex:none}
-.clip img,.clip video{width:100%;height:100%;object-fit:cover}
-.clip .clipname{position:absolute;bottom:0;left:0;right:0;background:#0009;font-size:8px;padding:2px 3px;white-space:nowrap;overflow:hidden}
-.addclip{width:45px;border:1px dashed #656971;border-radius:5px;color:#bbb;font-size:22px;flex:none}
-.trackrow.audio{height:34px}.trackrow.audio .tracklabel{font-size:17px}.trackrow.audio .clips{width:100%}
-.emptytrack{height:27px;border:1px dashed #3c3e44;border-radius:5px;color:#737780;font-size:11px;padding:6px 10px;min-width:220px}
-.playhead{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#f4f4f4;z-index:5;pointer-events:none;box-shadow:0 0 3px #000}
-.playhead:before{content:"";position:absolute;top:0;left:-4px;width:10px;height:10px;border-radius:50%;background:#f4f4f4}
-.seekline{height:25px;display:flex;align-items:center;padding:0 14px;gap:10px;flex:none}
-.seekline input{width:100%;accent-color:#d5d8dc}
-.toolpanel{flex:1;min-height:90px;display:flex;flex-direction:column;overflow:hidden;background:#101113}
-.tooltabs{height:76px;flex:none;display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #292a2e}
-.tooltabs::-webkit-scrollbar{display:none}.tool{min-width:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#bfc2c8;font-size:11px}
-.tool .ico{font-size:23px;color:#e2e4e7}.tool.active{color:#fff}.tool.active .ico{color:#fff}
-.drawer{flex:1;overflow:auto;padding:12px 15px 18px;display:none;background:#17181b}
-.drawer.show{display:block}.drawer h3{font-size:14px;margin:0 0 12px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.pill{background:#292b30;border:1px solid #41434a;padding:8px 12px;border-radius:8px;font-size:12px}
-.sliderbox{margin:12px 0}.sliderbox label{display:flex;justify-content:space-between;font-size:12px;color:#c6c8cd}.sliderbox input{width:100%;accent-color:#c4c9cf}
-.inputtext{background:#26282d;border:1px solid #45474d;color:white;padding:10px;border-radius:8px;width:100%;margin:7px 0}
-.hidden{display:none!important}.hint{font-size:11px;color:#888;margin-top:8px}
-@media(min-width:650px){.preview-wrap{height:38vh}.timeline-area{height:34vh}.tool{min-width:90px}}
+button,input{font:inherit}button{color:inherit;border:0;cursor:pointer}
+.app{height:100dvh;display:flex;flex-direction:column;max-width:900px;margin:auto;background:var(--bg)}
+.top{height:54px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-bottom:1px solid #1d2126;background:#0d0f11}
+.brand{font-weight:800;letter-spacing:1.5px;font-size:17px}.brand span{color:#aeb4bb}.top-left,.top-right{display:flex;align-items:center;gap:13px}
+.iconbtn{background:transparent;color:#dce0e4;font-size:21px;padding:7px;min-width:34px}.quality{background:#24282d;padding:8px 11px;border-radius:9px;font-size:12px;color:#ddd}
+.export{background:var(--cyan);color:#061013;padding:10px 17px;border-radius:9px;font-weight:750;font-size:13px}
+.preview-wrap{background:#0d0f11;padding:8px 12px 10px;flex:none}
+.preview-head{height:26px;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px}
+.preview{height:clamp(180px,34vh,330px);background:#000;border:1px solid #20252a;border-radius:5px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.preview video,.preview img{max-width:100%;max-height:100%;object-fit:contain}
+.placeholder{text-align:center;color:#717982}.placeholder .playmark{font-size:38px;color:#cbd0d5;margin-bottom:8px}.placeholder strong{display:block;color:#cbd0d5;font-size:14px;font-weight:600}.placeholder small{display:block;margin-top:6px;font-size:11px}
+.preview-caption{position:absolute;bottom:18%;left:0;right:0;text-align:center;font-weight:800;font-size:clamp(16px,4vw,28px);text-shadow:0 2px 5px #000;pointer-events:none}
+.transport{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;color:#c7cbd0}
+.transport .center{display:flex;align-items:center;gap:28px}.transport button{background:none;font-size:20px;color:#cdd2d7}
+.timebar{display:flex;justify-content:space-between;color:#9ba2aa;font-size:11px;padding:0 14px 8px;background:#0d0f11}
+.timeline{background:#111417;border-top:1px solid #252a30;border-bottom:1px solid #252a30;padding:8px 0 9px;flex:1;min-height:190px;display:flex;flex-direction:column;overflow:hidden}
+.timeline-top{height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#aeb5bd;font-size:11px}
+.timeline-top button{background:#252a30;border-radius:6px;padding:5px 9px;font-size:11px}
+.ruler{height:24px;display:flex;align-items:center;gap:0;padding-left:90px;overflow:hidden;color:#818992;font-size:10px;white-space:nowrap}
+.ruler span{width:68px;border-left:1px solid #4a515a;padding-left:4px;height:12px}
+.track-area{position:relative;overflow:auto;flex:1;padding:2px 0 8px;scrollbar-width:thin}
+.track{display:flex;align-items:center;min-height:48px;padding:4px 12px 4px 10px;gap:7px;min-width:max-content}
+.track-label{width:70px;flex:none;color:#9da5ad;font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+.clips{display:flex;gap:3px;min-height:42px;align-items:stretch}
+.clip{width:94px;height:43px;border:1px solid #626b75;border-radius:5px;background:linear-gradient(135deg,#303941,#171b20);position:relative;overflow:hidden;flex:none}
+.clip img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.clip .clipname{position:absolute;left:4px;bottom:3px;font-size:9px;text-shadow:0 1px 3px #000}
+.emptytrack{height:35px;width:220px;border:1px dashed #343b43;border-radius:5px;color:#707983;font-size:11px;display:flex;align-items:center;padding-left:10px}
+.playhead{position:absolute;top:1px;bottom:0;left:95px;width:2px;background:#e6e9ec;z-index:3;pointer-events:none}
+.playhead:before{content:"";position:absolute;top:0;left:-5px;width:12px;height:12px;border-radius:50%;background:#f0f2f4}
+.toolstrip{height:92px;flex:none;background:#101316;border-top:1px solid #252a30;display:flex;align-items:center;overflow-x:auto;padding:8px 7px 12px;gap:5px;scrollbar-width:none}
+.tool{min-width:65px;height:66px;background:transparent;border-radius:10px;color:#aeb5bd;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:10px}
+.tool .ico{font-size:22px;color:#d7dce1}.tool.active{background:#20262b;color:#fff}.tool.active .ico{color:var(--cyan)}
+.bottomnav{height:27px;flex:none;background:#101316}
+.drawer{position:fixed;inset:0;background:#0009;display:none;align-items:flex-end;z-index:20}.drawer.open{display:flex}
+.sheet{background:#171a1e;border-top:1px solid #424950;border-radius:18px 18px 0 0;width:100%;max-width:900px;margin:auto;padding:14px 16px calc(20px + env(safe-area-inset-bottom));max-height:70dvh;overflow:auto}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;font-weight:750}.close{background:#292e34;border-radius:50%;width:30px;height:30px;font-size:18px}
+.actiongrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.action{background:#24292e;border:1px solid #343b42;border-radius:10px;padding:14px 4px;text-align:center;font-size:11px;color:#e2e5e8}.action b{display:block;font-size:21px;margin-bottom:7px}
+.controlrow{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #2c3238;color:#d9dde1;font-size:13px}.controlrow input[type=range]{width:54%;accent-color:var(--cyan)}
+.textinput{width:100%;background:#0e1114;border:1px solid #424a53;color:white;border-radius:8px;padding:12px;margin:8px 0}
+.primary{background:var(--cyan);color:#061013;padding:11px 15px;border-radius:8px;font-weight:700}
+@media(min-width:700px){.preview{height:360px}.toolstrip{justify-content:center}.timeline{min-height:230px}}
 </style>
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="brand">TONIX <span>CUT</span></div><div class="topright"><button class="quality" id="qualityBtn">1080p ▾</button><button class="export" id="exportBtn">Export</button></div></header>
-<section class="preview-wrap">
- <div class="preview-head"><button id="backBtn">×</button><span id="projectLabel">Untitled Project</span><button id="ratioBtn">16:9 ▾</button></div>
- <div class="preview-stage" id="previewStage"><div id="emptyPreview">Import photos or videos to start editing</div><img id="previewMedia"><video id="previewVideo" playsinline></video><div id="textOverlay"></div></div>
- <div class="preview-controls"><button class="control" id="fullscreenBtn">⛶<small>Fit</small></button><button class="control" id="playBtn">▶<small>Play</small></button><button class="control" id="undoBtn">↶<small>Undo</small></button><button class="control" id="redoBtn">↷<small>Redo</small></button></div>
-</section>
-<section class="timeline-area">
- <div class="timebar"><span id="timeNow">00:00</span><span id="timeTotal">00:00</span></div>
- <div class="timeline-scroll" id="timelineScroll">
-  <div class="ruler" id="ruler"><span>00:00</span><span>00:01</span><span>00:02</span><span>00:03</span><span>00:04</span><span>00:05</span><span>00:06</span><span>00:07</span><span>00:08</span></div>
-  <div class="trackrow"><div class="tracklabel">Video</div><div class="clips" id="videoClips"><button class="addclip" id="addMediaBtn">＋</button></div></div>
-  <div class="trackrow audio"><div class="tracklabel">♫</div><div class="clips" style="width:100%"><button class="emptytrack" id="addAudioBtn">＋ Add audio</button></div></div>
-  <div class="trackrow audio"><div class="tracklabel">T</div><div class="clips" style="width:100%"><button class="emptytrack" id="addTextBtn">＋ Add text</button></div></div>
-  <div class="playhead"></div>
- </div>
- <div class="seekline"><span style="font-size:11px;color:#999">◀</span><input id="seek" type="range" min="0" max="100" value="0"><span style="font-size:11px;color:#999">▶</span></div>
-</section>
-<section class="toolpanel">
- <nav class="tooltabs" id="tooltabs">
-  <button class="tool active" data-tool="edit"><span class="ico">✂</span>Edit</button>
-  <button class="tool" data-tool="audio"><span class="ico">♫</span>Audio</button>
-  <button class="tool" data-tool="text"><span class="ico">T</span>Text</button>
-  <button class="tool" data-tool="effects"><span class="ico">✧</span>Effects</button>
-  <button class="tool" data-tool="overlay"><span class="ico">▧</span>Overlay</button>
-  <button class="tool" data-tool="captions"><span class="ico">▤</span>Captions</button>
-  <button class="tool" data-tool="filters"><span class="ico">◉</span>Filters</button>
-  <button class="tool" data-tool="adjust"><span class="ico">☷</span>Adjust</button>
-  <button class="tool" data-tool="hsl"><span class="ico">◌</span>HSL</button>
-  <button class="tool" data-tool="match"><span class="ico">◈</span>Match color</button>
+ <header class="top">
+  <div class="top-left"><button class="iconbtn" id="backBtn" aria-label="Back">×</button><div class="brand">TONIX <span>CUT</span></div></div>
+  <div class="top-right"><button class="quality" id="qualityBtn">1080P ▾</button><button class="export" id="exportBtn">Export</button></div>
+ </header>
+ <section class="preview-wrap">
+  <div class="preview-head"><span id="projectName">Untitled Project</span><span id="ratioLabel">16:9</span></div>
+  <div class="preview" id="preview">
+   <div class="placeholder" id="placeholder"><div class="playmark">▷</div><strong>Your video preview</strong><small>Import media to start editing</small></div>
+   <video id="video" playsinline style="display:none"></video>
+   <div class="preview-caption" id="caption"></div>
+  </div>
+  <div class="transport">
+   <button id="fullscreenBtn" title="Fullscreen">⛶</button>
+   <div class="center"><button id="undoBtn" title="Undo">↶</button><button id="playBtn" title="Play">▷</button><button id="redoBtn" title="Redo">↷</button></div>
+   <button id="fitBtn" title="Fit">▣</button>
+  </div>
+ </section>
+ <div class="timebar"><span id="currentTime">00:00</span><span id="duration">00:00</span></div>
+ <section class="timeline">
+  <div class="timeline-top"><span>PROJECT TIMELINE</span><div><button id="zoomOut">−</button> <button id="zoomIn">＋</button> <button id="addMediaBtn">＋ Media</button></div></div>
+  <div class="ruler" id="ruler"><span>00:00</span><span>00:01</span><span>00:02</span><span>00:03</span><span>00:04</span><span>00:05</span><span>00:06</span><span>00:07</span></div>
+  <div class="track-area" id="trackArea">
+   <div class="playhead"></div>
+   <div class="track"><div class="track-label">Video</div><div class="clips" id="videoClips"><div class="emptytrack">＋ Add video or photo</div></div></div>
+   <div class="track"><div class="track-label">Overlay</div><div class="emptytrack" id="overlayTrack">＋ Add overlay</div></div>
+   <div class="track"><div class="track-label">Audio</div><div class="emptytrack" id="audioTrack">＋ Add audio</div></div>
+   <div class="track"><div class="track-label">Text</div><div class="emptytrack" id="textTrack">＋ Add text</div></div>
+  </div>
+ </section>
+ <nav class="toolstrip" id="toolstrip">
+  <button class="tool active" data-tool="Edit"><span class="ico">✂</span>Edit</button>
+  <button class="tool" data-tool="Audio"><span class="ico">♫</span>Audio</button>
+  <button class="tool" data-tool="Text"><span class="ico">T</span>Text</button>
+  <button class="tool" data-tool="Effects"><span class="ico">✧</span>Effects</button>
+  <button class="tool" data-tool="Overlay"><span class="ico">▧</span>Overlay</button>
+  <button class="tool" data-tool="Captions"><span class="ico">▤</span>Captions</button>
+  <button class="tool" data-tool="Filters"><span class="ico">◐</span>Filters</button>
+  <button class="tool" data-tool="Adjust"><span class="ico">☷</span>Adjust</button>
+  <button class="tool" data-tool="Canvas"><span class="ico">□</span>Canvas</button>
  </nav>
- <div class="drawer show" id="drawer"><h3>EDIT</h3><div class="row"><button class="pill" id="splitBtn">Split</button><button class="pill" id="deleteBtn">Delete clip</button><button class="pill" id="duplicateBtn">Duplicate</button><button class="pill" id="speedBtn">Speed 1.0×</button><button class="pill" id="addMoreBtn">＋ Add media</button></div><p class="hint">Select a clip on the timeline to edit it. Drag the timeline or move the playhead to scrub.</p></div>
-</section>
-<input class="hidden" id="mediaInput" type="file" accept="image/*,video/*" multiple>
-<input class="hidden" id="audioInput" type="file" accept="audio/*">
-<input class="hidden" id="referenceInput" type="file" accept="image/*">
+ <div class="bottomnav"></div>
 </div>
+
+<input type="file" id="mediaInput" accept="video/*,image/*" multiple hidden>
+<input type="file" id="audioInput" accept="audio/*" hidden>
+<div class="drawer" id="drawer"><div class="sheet"><div class="sheet-head"><span id="sheetTitle">Edit</span><button class="close" id="closeSheet">×</button></div><div id="sheetContent"></div></div></div>
 <script>
 const $=id=>document.getElementById(id);
-const mediaInput=$('mediaInput'), audioInput=$('audioInput'), refInput=$('referenceInput');
-let items=[], active=0, objectUrls=[], isPlaying=false, textValue='', selectedTool='edit';
-const state={brightness:100,contrast:100,saturation:100,hue:0};
-function fmt(s){s=Math.max(0,Math.floor(s||0));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-function duration(){return items.reduce((n,x)=>n+(x.duration||5),0)}
-function updateTime(){ $('timeTotal').textContent=fmt(duration()); $('timeNow').textContent=fmt(items[active]?.duration?Math.min(items[active].duration,Number($('seek').value)/100*items[active].duration):0); }
-function filterCss(){return `brightness(${state.brightness}%) contrast(${state.contrast}%) saturate(${state.saturation}%) hue-rotate(${state.hue}deg)`}
-function applyFilter(){ $('previewMedia').style.filter=filterCss(); $('previewVideo').style.filter=filterCss(); }
-function showItem(i){if(!items.length)return;active=Math.max(0,Math.min(i,items.length-1));let x=items[active];$('emptyPreview').style.display='none';$('previewMedia').style.display=x.type==='image'?'block':'none';$('previewVideo').style.display=x.type==='video'?'block':'none';if(x.type==='image'){$('previewMedia').src=x.url;$('previewVideo').pause()}else{$('previewVideo').src=x.url;$('previewVideo').currentTime=0}document.querySelectorAll('.clip').forEach((c,j)=>c.style.outline=j===active?'2px solid #dce0e5':'none');$('seek').value=0;updateTime();applyFilter();}
-function renderClips(){const box=$('videoClips');box.innerHTML='';items.forEach((x,i)=>{let b=document.createElement('button');b.className='clip';b.onclick=()=>showItem(i);if(x.type==='image'){let im=document.createElement('img');im.src=x.url;b.appendChild(im)}else{let im=document.createElement('video');im.src=x.url;im.muted=true;im.preload='metadata';b.appendChild(im)}let n=document.createElement('span');n.className='clipname';n.textContent=x.name;b.appendChild(n);box.appendChild(b)});let add=document.createElement('button');add.className='addclip';add.textContent='＋';add.onclick=()=>mediaInput.click();box.appendChild(add);if(items.length)showItem(Math.min(active,items.length-1));}
-mediaInput.onchange=()=>{[...mediaInput.files].forEach(f=>{let url=URL.createObjectURL(f);objectUrls.push(url);items.push({name:f.name,url,type:f.type.startsWith('video')?'video':'image',duration:5})});renderClips();mediaInput.value='';};
-$('addMediaBtn').onclick=$('addMoreBtn').onclick=()=>mediaInput.click();
-$('playBtn').onclick=()=>{if(!items.length){mediaInput.click();return}let v=$('previewVideo');if(items[active].type==='video'){if(v.paused){v.play();$('playBtn').innerHTML='Ⅱ<small>Pause</small>'}else{v.pause();$('playBtn').innerHTML='▶<small>Play</small>'}}else{$('playBtn').innerHTML='Ⅱ<small>Pause</small>';setTimeout(()=>$('playBtn').innerHTML='▶<small>Play</small>',1500)}};
-$('previewVideo').ontimeupdate=()=>{let v=$('previewVideo');$('timeNow').textContent=fmt(v.currentTime);$('seek').value=v.duration?100*v.currentTime/v.duration:0};
-$('seek').oninput=()=>{let v=$('previewVideo');if(items[active]?.type==='video'&&v.duration)v.currentTime=(Number($('seek').value)/100)*v.duration;else $('timeNow').textContent=fmt(Number($('seek').value)/100*(items[active]?.duration||5));};
-$('undoBtn').onclick=()=>{Object.assign(state,{brightness:100,contrast:100,saturation:100,hue:0});applyFilter();document.querySelectorAll('[data-adjust]').forEach(x=>x.value=x.dataset.default)};
-$('redoBtn').onclick=()=>alert('Redo history will be added with the editing engine.');
-$('fullscreenBtn').onclick=()=>{$('previewStage').requestFullscreen?.()};
-$('ratioBtn').onclick=()=>{let a=prompt('Canvas ratio: enter 16:9, 9:16, 1:1 or 4:3','16:9');if(a&&['16:9','9:16','1:1','4:3'].includes(a))$('ratioBtn').textContent=a+' ▾'};
-$('qualityBtn').onclick=()=>{let q=prompt('Preview/export target: 720p, 1080p, 2K or 4K','1080p');if(q)$('qualityBtn').textContent=q+' ▾'};
-$('exportBtn').onclick=()=>alert('This is the first UI prototype. Full MP4 rendering/export requires the video-processing engine, which we will build next.');
-$('backBtn').onclick=()=>{if(confirm('Return to project home?'))location.href='home.html'};
-$('addAudioBtn').onclick=()=>audioInput.click();audioInput.onchange=()=>{if(audioInput.files[0])$('addAudioBtn').textContent='♫ '+audioInput.files[0].name};
-$('addTextBtn').onclick=()=>{let t=prompt('Enter text for preview','Your title');if(t!==null){textValue=t;$('textOverlay').textContent=t}};
-$('splitBtn').onclick=()=>alert('Split control selected. Frame-accurate splitting will be connected to the editing engine.');
-$('deleteBtn').onclick=()=>{if(items.length&&confirm('Delete selected clip?')){items.splice(active,1);renderClips();if(!items.length){$('emptyPreview').style.display='block';$('previewMedia').style.display='none';$('previewVideo').style.display='none'}}};
-$('duplicateBtn').onclick=()=>{if(items[active]){items.splice(active+1,0,{...items[active]});renderClips()}};
-$('speedBtn').onclick=()=>alert('Speed controls will be connected to clip processing.');
-function slider(label,key,min,max,step=1,unit=''){let wrap=document.createElement('div');wrap.className='sliderbox';let l=document.createElement('label');l.innerHTML=`<span>${label}</span><span id="val-${key}">${state[key]}${unit}</span>`;let s=document.createElement('input');s.type='range';s.min=min;s.max=max;s.step=step;s.value=state[key];s.dataset.adjust=key;s.dataset.default=state[key];s.oninput=()=>{state[key]=Number(s.value);$('val-'+key).textContent=s.value+unit;applyFilter()};wrap.append(l,s);return wrap}
-function showTool(tool){selectedTool=tool;document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('active',b.dataset.tool===tool));let d=$('drawer');d.innerHTML='';d.classList.add('show');let title=document.createElement('h3');title.textContent=tool==='hsl'?'HSL COLOR':tool==='match'?'MATCH COLOR':tool.toUpperCase();d.appendChild(title);
-if(tool==='adjust'||tool==='hsl'){d.appendChild(slider('Brightness','brightness',0,200));d.appendChild(slider('Contrast','contrast',0,200));d.appendChild(slider('Saturation','saturation',0,200));d.appendChild(slider('Hue','hue',-180,180,1,'°'));if(tool==='hsl'){let p=document.createElement('div');p.className='row';['Red','Orange','Yellow','Green','Cyan','Blue','Purple','Magenta'].forEach(c=>{let b=document.createElement('button');b.className='pill';b.textContent=c;b.onclick=()=>alert(c+' HSL channel controls will be enabled in the next color-engine stage.');p.appendChild(b)});d.appendChild(p)}}
-else if(tool==='match'){let p=document.createElement('p');p.className='hint';p.textContent='Upload a reference photo to sample its overall color mood and apply a basic matching look to the current preview.';d.appendChild(p);let b=document.createElement('button');b.className='pill';b.textContent='＋ Upload reference photo';b.onclick=()=>refInput.click();d.appendChild(b);refInput.onchange=()=>{if(refInput.files[0]){let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),ctx=c.getContext('2d');c.width=32;c.height=32;ctx.drawImage(im,0,0,32,32);let dat=ctx.getImageData(0,0,32,32).data,r=0,g=0,bl=0;for(let i=0;i<dat.length;i+=4){r+=dat[i];g+=dat[i+1];bl+=dat[i+2]}r/=1024;g/=1024;bl/=1024;state.hue=Math.round((r-g)/4);state.saturation=110;state.contrast=105;applyFilter();alert('Basic color mood sampled and applied. Precise shot matching will need the advanced color engine.');};im.src=URL.createObjectURL(refInput.files[0])}};
+const video=$('video'), mediaInput=$('mediaInput'), audioInput=$('audioInput');
+let media=[], activeTool='Edit', objectUrls=[], zoom=1, history=[], redoStack=[];
+const fmt=t=>{if(!isFinite(t))t=0;let m=Math.floor(t/60),s=Math.floor(t%60);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')};
+function saveState(){history.push({caption:$('caption').textContent,ratio:$('ratioLabel').textContent});if(history.length>30)history.shift();redoStack=[]}
+function addMedia(files){[...files].forEach(file=>{const url=URL.createObjectURL(file);objectUrls.push(url);media.push({file,url});});renderClips();if(media.length){const first=media[0];if(first.file.type.startsWith('video/')){video.src=first.url;video.style.display='block';$('placeholder').style.display='none';video.load();}else{video.style.display='none';$('placeholder').style.display='none';$('preview').style.backgroundImage=`url("${first.url}")`;$('preview').style.backgroundSize='contain';$('preview').style.backgroundRepeat='no-repeat';$('preview').style.backgroundPosition='center';} $('projectName').textContent=media[0].file.name;}}
+function renderClips(){const c=$('videoClips');c.innerHTML='';media.forEach((item,i)=>{let el=document.createElement('div');el.className='clip';if(item.file.type.startsWith('image/')){let im=document.createElement('img');im.src=item.url;el.appendChild(im)}else{el.style.background='linear-gradient(135deg,#37424b,#14191e)'}let n=document.createElement('span');n.className='clipname';n.textContent=item.file.name.slice(0,17);el.appendChild(n);el.onclick=()=>{if(item.file.type.startsWith('video/')){video.src=item.url;video.style.display='block';$('placeholder').style.display='none';video.play().catch(()=>{});}else{$('preview').style.backgroundImage=`url("${item.url}")`;video.pause();}};c.appendChild(el)});if(!media.length)c.innerHTML='<div class="emptytrack">＋ Add video or photo</div>'}
+$('addMediaBtn').onclick=()=>mediaInput.click();mediaInput.onchange=e=>addMedia(e.target.files);
+$('playBtn').onclick=()=>{if(!video.src){mediaInput.click();return}if(video.paused)video.play();else video.pause()};
+video.onplay=()=>$('playBtn').textContent='Ⅱ';video.onpause=()=>$('playBtn').textContent='▷';
+video.ontimeupdate=()=>{$('currentTime').textContent=fmt(video.currentTime);$('duration').textContent=fmt(video.duration);};
+$('fullscreenBtn').onclick=()=>{$('preview').requestFullscreen?.()};
+$('fitBtn').onclick=()=>{video.style.objectFit=video.style.objectFit==='cover'?'contain':'cover'};
+$('zoomIn').onclick=()=>{zoom=Math.min(2,zoom+.2);$('trackArea').style.transform=`scaleX(${zoom})`;};
+$('zoomOut').onclick=()=>{zoom=Math.max(.6,zoom-.2);$('trackArea').style.transform=`scaleX(${zoom})`;};
+function showSheet(title,html){$('sheetTitle').textContent=title;$('sheetContent').innerHTML=html;$('drawer').classList.add('open')}
+$('closeSheet').onclick=()=>$('drawer').classList.remove('open');$('drawer').onclick=e=>{if(e.target===$('drawer'))$('drawer').classList.remove('open')};
+function toolContent(tool){
+ if(tool==='Edit')return `<div class="actiongrid"><button class="action" data-act="media"><b>＋</b>Add media</button><button class="action" data-act="split"><b>✂</b>Split</button><button class="action" data-act="delete"><b>⌫</b>Delete clip</button><button class="action" data-act="speed"><b>⏩</b>Speed</button><button class="action" data-act="crop"><b>▣</b>Crop</button><button class="action" data-act="volume"><b>◖</b>Volume</button><button class="action" data-act="reverse"><b>⇄</b>Reverse</button><button class="action" data-act="freeze"><b>❄</b>Freeze</button></div>`;
+ if(tool==='Audio')return `<div class="actiongrid"><button class="action" data-act="audio"><b>♫</b>Import audio</button><button class="action" data-act="extract"><b>⇩</b>Extract audio</button><button class="action" data-act="record"><b>🎙</b>Voiceover</button><button class="action" data-act="volume"><b>◖</b>Volume</button></div>`;
+ if(tool==='Text')return `<label>Text overlay</label><input class="textinput" id="textValue" placeholder="Type your title or caption"><div class="actiongrid"><button class="action" data-act="addtext"><b>T</b>Add text</button><button class="action" data-act="cleartext"><b>×</b>Remove text</button><button class="action" data-act="textstyle"><b>Ａ</b>Style</button><button class="action" data-act="texttrack"><b>▤</b>Text track</button></div>`;
+ if(tool==='Adjust')return `<div class="controlrow">Brightness <input type="range" min="-100" max="100" value="0" data-adjust="brightness"></div><div class="controlrow">Contrast <input type="range" min="50" max="200" value="100" data-adjust="contrast"></div><div class="controlrow">Saturation <input type="range" min="0" max="200" value="100" data-adjust="saturate"></div><div class="controlrow">Hue <input type="range" min="0" max="360" value="0" data-adjust="hue-rotate"></div><div class="controlrow">Blur <input type="range" min="0" max="10" value="0" data-adjust="blur"></div><button class="primary" id="resetAdjust">Reset adjustments</button>`;
+ if(tool==='Canvas')return `<div class="actiongrid">${['16:9','9:16','1:1','4:3','3:4','21:9'].map(x=>`<button class="action" data-ratio="${x}"><b>▣</b>${x}</button>`).join('')}</div>`;
+ if(tool==='Filters')return `<div class="actiongrid">${['Original','Cinema','Warm','Cool','Mono','Vintage','Fade','Vivid'].map(x=>`<button class="action" data-filter="${x}"><b>◐</b>${x}</button>`).join('')}</div>`;
+ if(tool==='Effects')return `<div class="actiongrid">${['Glow','Vignette','Shake','Glitch','Blur','Film grain','Flash','RGB'].map(x=>`<button class="action" data-effect="${x}"><b>✧</b>${x}</button>`).join('')}</div><p style="color:#8d949d;font-size:11px">Effect presets are preview controls in this prototype.</p>`;
+ if(tool==='Overlay')return `<div class="actiongrid"><button class="action" data-act="media"><b>＋</b>Add overlay</button><button class="action" data-act="pip"><b>▣</b>Picture in picture</button></div>`;
+ if(tool==='Captions')return `<button class="action" data-act="addtext" style="width:100%"><b>CC</b>Add caption manually</button><p style="color:#8d949d;font-size:11px">Automatic speech-to-text captions require a speech recognition service.</p>`;
 }
-else if(tool==='audio'){let b=document.createElement('button');b.className='pill';b.textContent='＋ Import audio';b.onclick=()=>audioInput.click();d.appendChild(b)}
-else if(tool==='text'){let inp=document.createElement('input');inp.className='inputtext';inp.placeholder='Type title or caption';inp.value=textValue;inp.oninput=()=>{$('textOverlay').textContent=textValue=inp.value};d.appendChild(inp);let b=document.createElement('button');b.className='pill';b.textContent='Add text to preview';b.onclick=()=>{$('textOverlay').textContent=inp.value;textValue=inp.value};d.appendChild(b)}
-else{let p=document.createElement('p');p.className='hint';p.textContent='Choose a clip first. These tools will be connected progressively to the editing engine.';d.appendChild(p);['Basic','Cinematic','Warm','Cool','Vintage'].forEach(n=>{let b=document.createElement('button');b.className='pill';b.textContent=n;b.onclick=()=>{state.saturation=n==='Vintage'?75:110;state.contrast=110;applyFilter()};d.appendChild(b)})}}
-document.querySelectorAll('.tool').forEach(b=>b.onclick=()=>showTool(b.dataset.tool));
-showTool('edit');updateTime();
-</script>
-</body></html>
+$('toolstrip').addEventListener('click',e=>{let b=e.target.closest('[data-tool]');if(!b)return;activeTool=b.dataset.tool;document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x===b));showSheet(activeTool,toolContent(activeTool));});
+$('sheetContent').addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return;let a=b.dataset.act;
+ if(a==='media')mediaInput.click();
+ if(a==='audio')audioInput.click();
+ if(a==='addtext'){let val=$('textValue')?.value||'Your text';saveState();$('caption').textContent=val;$('textTrack').className='clips';$('textTrack').textContent=val;}
+ if(a==='cleartext'){$('caption').textContent='';$('textTrack').className='emptytrack';$('textTrack').textContent='＋ Add text';}
+ if(a==='split')alert('Select a clip and move the playhead to the split point. Native frame-accurate splitting is part of the Android editing-engine phase.');
+ if(a==='delete'){media=[];video.pause();video.removeAttribute('src');video.style.display='none';$('placeholder').style.display='block';$('preview').style.backgroundImage='none';renderClips();}
+ if(a==='speed')showSheet('Speed',`<div class="controlrow">Playback speed <input type="range" min="25" max="300" value="100" id="speedRange"></div><p style="color:#9aa2aa;font-size:12px">Speed changes preview playback. Exported speed processing is not yet included.</p>`);
+ if(a==='volume')showSheet('Volume',`<div class="controlrow">Clip volume <input type="range" min="0" max="200" value="100" id="volumeRange"></div>`);
+ if(a==='extract')alert('Choose a video clip first. Audio extraction will be added in the native processing engine.');
+ if(a==='reverse'||a==='freeze'||a==='crop'||a==='record'||a==='pip'||a==='textstyle'||a==='texttrack')alert('This tool is planned for the next editing-engine build.');
+ if(b.dataset.ratio){$('ratioLabel').textContent=b.dataset.ratio;saveState();}
+ if(b.dataset.filter){let f=b.dataset.filter;video.style.filter=({Original:'none',Cinema:'contrast(1.2) saturate(.85)',Warm:'sepia(.25) saturate(1.2)',Cool:'hue-rotate(12deg) saturate(.85)',Mono:'grayscale(1)',Vintage:'sepia(.4) contrast(.9)',Fade:'contrast(.8) brightness(1.1)',Vivid:'saturate(1.7) contrast(1.1)'})[f]||'none';}
+ if(b.dataset.effect){video.style.filter=b.dataset.effect==='Glow'?'brightness(1.2) contrast(1.1)':b.dataset.effect==='Blur'?'blur(2px)':b.dataset.effect==='Vignette'?'contrast(1.2) brightness(.9)':'contrast(1.15) saturate(1.2)';}
+});
+$('sheetContent').addEventListener('input',e=>{let k=e.target.dataset.adjust;if(k){let vals={brightness:'0%',contrast:'100%',saturate:'100%','hue-rotate':'0deg',blur:'0px'};document.querySelectorAll('[data-adjust]').forEach(x=>vals[x.dataset.adjust]=x.value+(x.dataset.adjust==='hue-rotate'?'deg':x.dataset.adjust==='blur'?'px':'%'));video.style.filter=`brightness(${1+Number(vals.brightness.replace('%',''))/100}) contrast(${vals.contrast}) saturate(${vals.saturate}) hue-rotate(${vals['hue-rotate']}) blur(${vals.blur})`; }if(e.target.id==='speedRange')video.playbackRate=Number(e.target.value)/100;if(e.target.id==='volumeRange')video.volume=Math.min(1,Number(e.target.value)/100);});
+$('sheetContent').addEventListener('click',e=>{if(e.target.id==='resetAdjust')video.style.filter='none'});
+audioInput.onchange=e=>{let f=e.target.files[0];if(!f)return;let url=URL.createObjectURL(f);let audio=new Audio(url);audio.controls=true;audio.loop=false;audio.play().catch(()=>{});$('audioTrack').className='clips';$('audioTrack').textContent='♫ '+f.name;window.currentAudio=audio;};
+$('qualityBtn').onclick=()=>showSheet('Preview quality',`<div class="actiongrid"><button class="action" data-quality="720P"><b>HD</b>720P</button><button class="action" data-quality="1080P"><b>FHD</b>1080P</button><button class="action" data-quality="2K"><b>2K</b>2K</button><button class="action" data-quality="4K"><b>4K</b>4K</button></div><p style="color:#9299a1;font-size:11px">Quality label only; final render resolution depends on the export engine.</p>`);
+$('sheetContent').addEventListener('click',e=>{if(e.target.dataset.quality){$('qualityBtn').textContent=e.target.dataset.quality+' ▾';$('drawer').classList.remove('open')}});
+$
